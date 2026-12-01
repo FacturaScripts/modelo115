@@ -25,7 +25,7 @@ Piezas:
   `download-180`.
 - `Controller/ApiModelo115` y `Controller/ApiModelo180`: endpoints de solo lectura (ver
   [`05-api.md`](05-api.md)).
-- `Controller/EditInmueble180` y `Extension/Controller/EditProveedor`: edición de inmuebles y su pestaña en la ficha
+- `Controller/EditInmueble180` y `Extension/Controller/EditProveedor`: edición de inmuebles y su pestaña en la ficha (dentro del grupo de pestañas fiscal `taxation-spain`, «Fiscalidad España», el mismo que usa FiscalES)
   del proveedor.
 - `Mod/PurchasesHeaderHTMLMod`: selector de inmueble en la cabecera de los documentos de compra.
 - `Model/Inmueble180`, `Table/modelo180_inmuebles.xml` y `Extension/Table/*prov.xml`: datos

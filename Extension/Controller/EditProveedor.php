@@ -23,7 +23,8 @@ use Closure;
 use FacturaScripts\Core\Where;
 
 /**
- * Añade a la ficha del proveedor la pestaña con sus inmuebles arrendados del modelo 180.
+ * Añade a la ficha del proveedor la pestaña con sus inmuebles arrendados del modelo 180,
+ * dentro del grupo de pestañas fiscal «taxation-spain» (Fiscalidad España).
  *
  * @author Daniel Fernández Giménez <contacto@danielfg.es>
  */
@@ -40,7 +41,8 @@ class EditProveedor
             $this->addListView('ListInmueble180', 'Inmueble180', 'model-180-properties', 'fa-solid fa-building')
                 ->addOrderBy(['id'], 'id', 1)
                 ->addOrderBy(['descripcion'], 'description')
-                ->addSearchFields(['descripcion', 'nombrevia', 'refcatastral', 'municipio']);
+                ->addSearchFields(['descripcion', 'nombrevia', 'refcatastral', 'municipio'])
+                ->setSettings('group', 'taxation-spain');
         };
     }
 
