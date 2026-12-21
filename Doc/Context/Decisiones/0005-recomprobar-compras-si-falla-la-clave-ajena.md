@@ -1,7 +1,7 @@
 # 0005. Volver a comprobar las tablas de compras si la clave ajena falló
 
 - Fecha: 2026-12-21
-- Commits: pendiente
+- Commits: `cb30f93`
 - Estado: vigente
 
 ## Contexto
