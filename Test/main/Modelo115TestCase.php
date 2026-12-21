@@ -22,6 +22,7 @@ namespace FacturaScripts\Test\Plugins;
 use FacturaScripts\Core\Lib\Calculator;
 use FacturaScripts\Core\Model\User;
 use FacturaScripts\Core\Tools;
+use FacturaScripts\Dinamic\Model\AttachedFileRelation;
 use FacturaScripts\Dinamic\Model\Ejercicio;
 use FacturaScripts\Dinamic\Model\FacturaProveedor;
 use FacturaScripts\Dinamic\Model\Inmueble180;
@@ -128,9 +129,11 @@ class Modelo115TestCase extends TestCase
             });
         }
 
-        // creamos la tabla de pagos antes que la factura: al borrarla se borran sus recibos, que consultan sus
-        // pagos dentro de una transacción, donde PostgreSQL no puede crear tablas
+        // creamos las tablas de pagos y de adjuntos antes que la factura: al borrarla se borran sus recibos, que
+        // consultan sus pagos, y su asiento, que consulta sus adjuntos, dentro de una transacción, donde PostgreSQL
+        // no puede crear tablas
         new PagoProveedor();
+        new AttachedFileRelation();
 
         $invoice = new FacturaProveedor();
         $invoice->setSubject($supplier);
