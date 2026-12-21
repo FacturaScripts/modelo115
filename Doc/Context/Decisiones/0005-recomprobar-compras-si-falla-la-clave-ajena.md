@@ -2,7 +2,7 @@
 
 - Fecha: 2026-12-21
 - Commits: `cb30f93`
-- Estado: vigente
+- Estado: sustituida (2026-12-21): el núcleo aplaza la clave ajena desde `2fbed57ac` de facturascripts
 
 ## Contexto
 
@@ -31,3 +31,10 @@ integridad en la base de datos.
   tablas se vuelven a revisar cuando se usen sus modelos, una sola vez.
 - Una instalación que ya tenga el error se arregla con cualquier despliegue posterior (activar o actualizar un plugin),
   porque entonces la tabla de inmuebles ya existe.
+
+## Sustituida
+
+El núcleo resolvió el problema en `DbUpdater` (commit `2fbed57ac` de facturascripts): si la tabla a la que apunta una
+clave ajena todavía no existe, no la añade, no marca la tabla como comprobada en el fichero y la vuelve a revisar en la
+siguiente ejecución, cuando ya existe. Por eso se quitó `recheckPurchaseTables()` de `Init::update()`, que vuelve a
+limitarse a crear los modelos en orden de dependencia.

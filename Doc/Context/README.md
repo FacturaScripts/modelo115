@@ -31,4 +31,4 @@ en el mismo trabajo que cambia el código.
 - [`0002-reparto-por-porcentaje-entre-inmuebles.md`](Decisiones/0002-reparto-por-porcentaje-entre-inmuebles.md): facturas sin inmueble.
 - [`0003-traits-para-no-desplegar-en-dinamic.md`](Decisiones/0003-traits-para-no-desplegar-en-dinamic.md): traits en lugar de clase base.
 - [`0004-api-de-solo-lectura.md`](Decisiones/0004-api-de-solo-lectura.md): la API solo admite GET.
-- [`0005-recomprobar-compras-si-falla-la-clave-ajena.md`](Decisiones/0005-recomprobar-compras-si-falla-la-clave-ajena.md): errno 150 en `facturasprov`.
+- [`0005-recomprobar-compras-si-falla-la-clave-ajena.md`](Decisiones/0005-recomprobar-compras-si-falla-la-clave-ajena.md): errno 150 en `facturasprov` (sustituida: lo resuelve el núcleo).

@@ -25,8 +25,9 @@ El plugin añade una tabla de inmuebles arrendados y una columna opcional en los
 - El registro de perceptor del 180 pide referencia catastral y dirección por inmueble; el historial no lo explica con
   más detalle (`f17a63a`).
 - La clave ajena es `SET NULL` para no perder facturas al borrar un inmueble. `Init::update()` crea primero la tabla
-  de inmuebles porque la columna apunta a ella, y antes vuelve a poner sin comprobar las tablas de compras si otro
-  plugin ya las revisó sin esa tabla (decisión [0005](Decisiones/0005-recomprobar-compras-si-falla-la-clave-ajena.md)).
+  de inmuebles porque la columna apunta a ella. Si otro plugin revisa antes una tabla de compras, el núcleo aplaza la
+  clave ajena hasta que exista la tabla de inmuebles (decisión
+  [0005](Decisiones/0005-recomprobar-compras-si-falla-la-clave-ajena.md), sustituida).
 
 ## Al cambiarlo
 
