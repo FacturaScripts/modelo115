@@ -19,7 +19,9 @@
 
 namespace FacturaScripts\Plugins\Modelo115;
 
+use FacturaScripts\Core\Base\DataBase;
 use FacturaScripts\Core\Controller\ApiRoot;
+use FacturaScripts\Core\DbUpdater;
 use FacturaScripts\Core\Kernel;
 use FacturaScripts\Core\Lib\AjaxForms\PurchasesHeaderHTML;
 use FacturaScripts\Core\Template\InitClass;
@@ -68,10 +70,40 @@ final class Init extends InitClass
      */
     public function update(): void
     {
+        $this->recheckPurchaseTables();
+
         new Inmueble180();
         new PresupuestoProveedor();
         new PedidoProveedor();
         new AlbaranProveedor();
         new FacturaProveedor();
+    }
+
+    /**
+     * Si alguna tabla de compras ya se ha comprobado antes de existir la de inmuebles (otro plugin anterior en el
+     * orden de carga, o una página, ha creado el modelo antes de este update), la clave ajena de idinmueble180 ha
+     * fallado y la tabla ha quedado marcada como comprobada, sin la restricción. En ese caso se vacía la lista de
+     * tablas comprobadas para que se revisen de nuevo, ya con la tabla de inmuebles creada.
+     */
+    private function recheckPurchaseTables(): void
+    {
+        $db = new DataBase();
+        $db->connect();
+        if ($db->tableExists(Inmueble180::tableName())) {
+            return;
+        }
+
+        $tables = [
+            PresupuestoProveedor::tableName(),
+            PedidoProveedor::tableName(),
+            AlbaranProveedor::tableName(),
+            FacturaProveedor::tableName(),
+        ];
+        foreach ($tables as $table) {
+            if (DbUpdater::isTableChecked($table)) {
+                DbUpdater::rebuild();
+                return;
+            }
+        }
     }
 }
